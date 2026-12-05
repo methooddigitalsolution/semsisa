@@ -1,0 +1,8 @@
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/robots.txt
+!/v1/
+!/v2/
+/v*/README-ENTREGA.md
