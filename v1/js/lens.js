@@ -27,19 +27,19 @@ function startJourney(THREE) {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMappingExposure = 1.02;
   const studio = createStudioReflection(THREE, renderer);
   scene.environment = studio.texture;
   scene.environmentIntensity = 0.85;
   stage.querySelector(".lens-canvas").append(renderer.domElement);
 
-  const key = new THREE.DirectionalLight(0xf3f6ff, 3.5);
+  const key = new THREE.DirectionalLight(0xfff8f0, 3.2);
   key.position.set(-4, 5, 6);
-  const rim = new THREE.DirectionalLight(0xffa063, 2.75);
+  const rim = new THREE.DirectionalLight(0xe35523, 1.7);
   rim.position.set(4, 2, -3);
-  const fill = new THREE.DirectionalLight(0x9dbdff, 0.95);
+  const fill = new THREE.DirectionalLight(0xc7dbe8, 0.9);
   fill.position.set(3, -2, 3);
-  scene.add(key, rim, fill, new THREE.HemisphereLight(0xb5d8ff, 0x593021, 1.55));
+  scene.add(key, rim, fill, new THREE.HemisphereLight(0xf2f7fa, 0xbfae9c, 1.2));
 
   const device = buildCamera(THREE);
   scene.add(device);
@@ -216,7 +216,7 @@ function startJourney(THREE) {
 
 function createStudioReflection(T, renderer) {
   const room = new T.Scene();
-  room.background = new T.Color(0x242e3d);
+  room.background = new T.Color(0xdde7ee);
   const cards = [
     { color: [5.2, 5.5, 5.9], x: -3, y: 4, z: 4, width: 4.0, height: 1.6 },
     { color: [3.8, 2.12, 1.15], x: 4, y: 1, z: -2, width: 0.9, height: 4.0 },
@@ -351,9 +351,9 @@ function buildCamera(T) {
   label.height = 128;
   const ink = label.getContext("2d");
   if (ink) {
-    ink.fillStyle = "#f47e49";
+    ink.fillStyle = "#e35523";
     ink.fillRect(17, 39, 12, 47);
-    ink.fillStyle = "#1e2c39";
+    ink.fillStyle = "#0e334f";
     ink.font = "800 52px system-ui, sans-serif";
     ink.fillText("SEMSISA", 45, 77);
     ink.font = "600 20px system-ui, sans-serif";

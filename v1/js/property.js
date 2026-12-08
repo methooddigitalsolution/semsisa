@@ -1,24 +1,26 @@
 export function buildProperty(T) {
   const scene = new T.Scene();
-  scene.background = new T.Color(0x101c2b);
-  scene.fog = new T.FogExp2(0x101c2b, 0.022);
+  scene.background = new T.Color(0xe9f1f5);
+  scene.fog = new T.FogExp2(0xe9f1f5, 0.014);
 
   const mat = (color, roughness = 0.76, metalness = 0) => new T.MeshStandardMaterial({ color, roughness, metalness });
   const glow = (color) => new T.MeshBasicMaterial({ color });
-  const concrete = mat(0x67717c);
-  const stucco = mat(0xa2a2a0);
-  const dark = mat(0x192431);
-  const basalt = mat(0x303b48);
-  const steel = mat(0x405364, 0.29, 0.67);
-  const wire = mat(0xbb9e75, 0.27, 0.66);
-  const glass = mat(0x52412d, 0.18, 0.26);
-  const copper = mat(0x8f6044);
-  const grass = mat(0x1c312f);
-  const white = mat(0xd6d2c4, 0.36, 0.22);
-  const ink = mat(0x101923, 0.32, 0.3);
-  const amber = glow(0xffbf72);
-  const orange = glow(0xff7846);
-  const cyan = glow(0x6dc6ef);
+  const concrete = mat(0xc9d3d9);
+  const stucco = mat(0xf2efe8);
+  const dark = mat(0x0e334f);
+  const basalt = mat(0xa7b3bb);
+  const steel = mat(0xb9c6ce, 0.29, 0.67);
+  const wire = mat(0xd2dbe1, 0.27, 0.66);
+  const glass = mat(0x9dc6dd, 0.14, 0.4);
+  const copper = mat(0xc0855a);
+  const grass = mat(0x8fb49a);
+  const white = mat(0xffffff, 0.36, 0.16);
+  const ink = mat(0x0e2233, 0.32, 0.3);
+  const ground = mat(0xd4dde2);
+  const pane = glow(0xcfe6f2);
+  const amber = glow(0xe6a45c);
+  const orange = glow(0xe35523);
+  const cyan = glow(0x3f9ccf);
 
   function mesh(geometry, material, x, y, z, parent = scene) {
     const object = new T.Mesh(geometry, material);
@@ -43,13 +45,13 @@ export function buildProperty(T) {
     scene.add(light);
   }
 
-  const moon = new T.DirectionalLight(0xabc6ff, 2.5);
-  moon.position.set(-6, 10, 5);
-  const bounce = new T.DirectionalLight(0x83a1ca, 0.64);
+  const sun = new T.DirectionalLight(0xfff3e2, 3.05);
+  sun.position.set(-6, 10, 5);
+  const bounce = new T.DirectionalLight(0xc3d9e8, 0.7);
   bounce.position.set(8, 5, -9);
-  scene.add(moon, bounce, new T.HemisphereLight(0xaac8f5, 0x463a30, 1.8));
+  scene.add(sun, bounce, new T.HemisphereLight(0xe8f3fa, 0xb9c3c2, 1.45));
 
-  box(0, -0.15, 0, 100, 0.28, 98, dark);
+  box(0, -0.15, 0, 100, 0.28, 98, ground);
   box(0, 0.005, 0, 14, 0.05, 20, grass);
   box(-3.8, 0.04, 1.4, 3.1, 0.06, 14.6, basalt);
   box(0, 0.06, -2.5, 12.2, 0.08, 3.5, basalt);
@@ -79,7 +81,7 @@ export function buildProperty(T) {
   function windowUnit(x, y, w, h, faceZ) {
     box(x, y, faceZ, w + 0.14, h + 0.13, 0.18, dark);
     box(x, y, faceZ + 0.096, w, h, 0.025, glass);
-    box(x - w * 0.04, y + h * 0.06, faceZ + 0.113, w * 0.92, h * 0.87, 0.012, amber);
+    box(x - w * 0.04, y + h * 0.06, faceZ + 0.113, w * 0.92, h * 0.87, 0.012, pane);
     box(x, y, faceZ + 0.135, 0.045, h, 0.035, steel);
     box(x, y - h * 0.18, faceZ + 0.135, w, 0.043, 0.035, steel);
     box(x, y - h * 0.52, faceZ + 0.17, w + 0.22, 0.07, 0.2, basalt);
@@ -94,8 +96,8 @@ export function buildProperty(T) {
   for (let index = 0; index < 3; index += 1) {
     box(3.03, 0.06 + index * 0.07, -3.91 - index * 0.17, 2.12, 0.12, 0.66, basalt);
   }
-  point(-3.05, 1.8, -3.7, 0xffb56b, 10, 6);
-  point(3.03, 2.56, -3.95, 0xffac67, 14, 6);
+  point(-3.05, 1.8, -3.7, 0xffc98f, 1.2, 4.5);
+  point(3.03, 2.56, -3.95, 0xffc98f, 1.6, 4.5);
   box(3.05, 2.59, -4.04, 0.34, 0.026, 0.12, amber);
 
   // Exterior wall, steel gate, and four wires. The camera crosses at y=2.59.
@@ -128,7 +130,7 @@ export function buildProperty(T) {
     }
   }
   box(-2.0, 1.30, intercomZ + 0.066, 0.12, 0.031, 0.012, cyan);
-  point(-2.0, 1.7, 6.25, 0x85caff, 3, 2.8);
+  point(-2.0, 1.7, 6.25, 0x85caff, 0.9, 2.8);
 
   function cameraUnit(x, y, z, yaw) {
     const unit = new T.Group();
@@ -162,7 +164,7 @@ export function buildProperty(T) {
   round(4.28, 1.82, -4.55, 0.021, 0.024, orange);
   box(4.16, 2.28, -4.62, 0.15, 0.20, 0.074, white);
   box(4.16, 2.282, -4.576, 0.107, 0.078, 0.014, cyan);
-  point(4.05, 1.99, -4.18, 0xffaa73, 3, 2.4);
+  point(4.05, 1.99, -4.18, 0xffaa73, 0.8, 2.4);
 
   const plant = new T.IcosahedronGeometry(1, 1);
   for (const [x, z, size] of [[-6.7, 4.3, 1.1], [6.65, 4.3, 1.2], [6.2, -2.3, 1.1], [-6.5, -3, 1.2], [7.4, -8.8, 2.2], [-8.5, -7.2, 2.5], [9.1, -15, 3.1]]) {
@@ -175,7 +177,7 @@ export function buildProperty(T) {
   for (const [x, z] of [[-5.6, -0.3], [-1.65, 2.8], [1, -0.9], [5.55, -1.45]]) {
     box(x, 0.22, z, 0.12, 0.44, 0.12, steel);
     box(x, 0.39, z, 0.123, 0.065, 0.123, amber);
-    point(x, 0.41, z, 0xffab57, 3, 2);
+    point(x, 0.41, z, 0xffab57, 0.7, 2);
   }
 
   return scene;
