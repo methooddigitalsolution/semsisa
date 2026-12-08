@@ -35,11 +35,11 @@ function startJourney(THREE) {
 
   const key = new THREE.DirectionalLight(0xfff8f0, 3.2);
   key.position.set(-4, 5, 6);
-  const rim = new THREE.DirectionalLight(0xe35523, 1.7);
+  const rim = new THREE.DirectionalLight(0xf87f0a, 1.7);
   rim.position.set(4, 2, -3);
-  const fill = new THREE.DirectionalLight(0xc7dbe8, 0.9);
+  const fill = new THREE.DirectionalLight(0xf3dcc4, 0.9);
   fill.position.set(3, -2, 3);
-  scene.add(key, rim, fill, new THREE.HemisphereLight(0xf2f7fa, 0xbfae9c, 1.2));
+  scene.add(key, rim, fill, new THREE.HemisphereLight(0xfdf5ec, 0xc2a68c, 1.2));
 
   const device = buildCamera(THREE);
   scene.add(device);
@@ -216,7 +216,7 @@ function startJourney(THREE) {
 
 function createStudioReflection(T, renderer) {
   const room = new T.Scene();
-  room.background = new T.Color(0xdde7ee);
+  room.background = new T.Color(0xf0e5d9);
   const cards = [
     { color: [5.2, 5.5, 5.9], x: -3, y: 4, z: 4, width: 4.0, height: 1.6 },
     { color: [3.8, 2.12, 1.15], x: 4, y: 1, z: -2, width: 0.9, height: 4.0 },
@@ -246,17 +246,17 @@ function buildCamera(T) {
   const material = (color, metalness, roughness) => new T.MeshStandardMaterial({ color, metalness, roughness });
   const ivory = material(0xbebcb1, 0.29, 0.37);
   const hood = material(0xd2cfc4, 0.34, 0.33);
-  const graphite = material(0x222932, 0.36, 0.31);
-  const rubber = material(0x0b0e13, 0.03, 0.68);
-  const metal = material(0x8c9ba9, 0.58, 0.28);
+  const graphite = material(0x2b2320, 0.36, 0.31);
+  const rubber = material(0x14100c, 0.03, 0.68);
+  const metal = material(0xa8968a, 0.58, 0.28);
   const optic = new T.MeshPhysicalMaterial({
-    color: 0x10283c, metalness: 0.22, roughness: 0.15,
+    color: 0x2a1a10, metalness: 0.22, roughness: 0.15,
     clearcoat: 1, clearcoatRoughness: 0.095, iridescence: 0.48, iridescenceIOR: 1.38
   });
-  const innerOptic = material(0x071426, 0.18, 0.15);
+  const innerOptic = material(0x120b06, 0.18, 0.15);
   const infrared = material(0x522b17, 0.27, 0.3);
   const indicator = new T.MeshBasicMaterial({ color: 0xff803e });
-  const antireflection = new T.MeshBasicMaterial({ color: 0x428ed4, transparent: true, opacity: 0.17 });
+  const antireflection = new T.MeshBasicMaterial({ color: 0xffa24d, transparent: true, opacity: 0.17 });
 
   function part(geometry, coat, x, y, z) {
     const mesh = new T.Mesh(geometry, coat);
@@ -351,9 +351,9 @@ function buildCamera(T) {
   label.height = 128;
   const ink = label.getContext("2d");
   if (ink) {
-    ink.fillStyle = "#e35523";
+    ink.fillStyle = "#f87f0a";
     ink.fillRect(17, 39, 12, 47);
-    ink.fillStyle = "#0e334f";
+    ink.fillStyle = "#2e1c12";
     ink.font = "800 52px system-ui, sans-serif";
     ink.fillText("SEMSISA", 45, 77);
     ink.font = "600 20px system-ui, sans-serif";

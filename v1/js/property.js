@@ -1,26 +1,26 @@
 export function buildProperty(T) {
   const scene = new T.Scene();
-  scene.background = new T.Color(0xe9f1f5);
-  scene.fog = new T.FogExp2(0xe9f1f5, 0.014);
+  scene.background = new T.Color(0xf7efe6);
+  scene.fog = new T.FogExp2(0xf7efe6, 0.014);
 
   const mat = (color, roughness = 0.76, metalness = 0) => new T.MeshStandardMaterial({ color, roughness, metalness });
   const glow = (color) => new T.MeshBasicMaterial({ color });
-  const concrete = mat(0xc9d3d9);
+  const concrete = mat(0xd8cabb);
   const stucco = mat(0xf2efe8);
-  const dark = mat(0x0e334f);
-  const basalt = mat(0xa7b3bb);
-  const steel = mat(0xb9c6ce, 0.29, 0.67);
-  const wire = mat(0xd2dbe1, 0.27, 0.66);
-  const glass = mat(0x9dc6dd, 0.14, 0.4);
+  const dark = mat(0x2e1c12);
+  const basalt = mat(0xb4a495);
+  const steel = mat(0xc8b9aa, 0.29, 0.67);
+  const wire = mat(0xdccfc2, 0.27, 0.66);
+  const glass = mat(0xe3c39a, 0.14, 0.4);
   const copper = mat(0xc0855a);
   const grass = mat(0x8fb49a);
   const white = mat(0xffffff, 0.36, 0.16);
-  const ink = mat(0x0e2233, 0.32, 0.3);
-  const ground = mat(0xd4dde2);
-  const pane = glow(0xcfe6f2);
+  const ink = mat(0x241408, 0.32, 0.3);
+  const ground = mat(0xe0d4c7);
+  const pane = glow(0xfae3bd);
   const amber = glow(0xe6a45c);
-  const orange = glow(0xe35523);
-  const cyan = glow(0x3f9ccf);
+  const orange = glow(0xf87f0a);
+  const cyan = glow(0xf0a458);
 
   function mesh(geometry, material, x, y, z, parent = scene) {
     const object = new T.Mesh(geometry, material);
@@ -47,9 +47,9 @@ export function buildProperty(T) {
 
   const sun = new T.DirectionalLight(0xfff3e2, 3.05);
   sun.position.set(-6, 10, 5);
-  const bounce = new T.DirectionalLight(0xc3d9e8, 0.7);
+  const bounce = new T.DirectionalLight(0xe8d2b8, 0.7);
   bounce.position.set(8, 5, -9);
-  scene.add(sun, bounce, new T.HemisphereLight(0xe8f3fa, 0xb9c3c2, 1.45));
+  scene.add(sun, bounce, new T.HemisphereLight(0xfbf1e6, 0xb9c3c2, 1.45));
 
   box(0, -0.15, 0, 100, 0.28, 98, ground);
   box(0, 0.005, 0, 14, 0.05, 20, grass);
@@ -130,7 +130,7 @@ export function buildProperty(T) {
     }
   }
   box(-2.0, 1.30, intercomZ + 0.066, 0.12, 0.031, 0.012, cyan);
-  point(-2.0, 1.7, 6.25, 0x85caff, 0.9, 2.8);
+  point(-2.0, 1.7, 6.25, 0xffc27a, 0.9, 2.8);
 
   function cameraUnit(x, y, z, yaw) {
     const unit = new T.Group();
